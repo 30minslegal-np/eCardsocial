@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eCard Generator - DELULU PRO</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        :root { --bg: #f3f4f6; --ink: #1f2937; --primary: #b8953a; --panel: #ffffff; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'DM Sans', sans-serif; }
+        body { background: var(--bg); color: var(--ink); display: flex; height: 100vh; overflow: hidden; }
+        
+        .sidebar { width: 450px; background: var(--panel); padding: 20px; overflow-y: auto; border-right: 1px solid #e5e7eb; box-shadow: 2px 0 10px rgba(0,0,0,0.05); }
+        .main { flex: 1; display: flex; flex-direction: column; padding: 20px; gap: 20px; overflow-y: auto; background: #e5e7eb;}
+        
+        h2 { margin-bottom: 20px; color: var(--primary); font-size: 20px; display: flex; justify-content: space-between; align-items: center;}
+        h3 { font-size: 15px; margin-bottom: 10px; color: #111827; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; color: #4b5563; }
+        input[type="text"], input[type="color"], select { width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 14px; outline: none; transition: 0.2s;}
+        input[type="text"]:focus { border-color: var(--primary); }
+        
+        /* Chỉnh màu */
+        .color-picker-group { display: flex; gap: 10px; margin-bottom: 15px; }
+        .color-picker-group .form-group { flex: 1; margin-bottom: 0;}
+        input[type="color"] { height: 40px; cursor: pointer; padding: 2px; }
+
+        /* THEMES */
+        .theme-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+        .theme-btn { padding: 10px; border: 2px solid transparent; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 12px; display: flex; flex-direction: column; align-items: center; gap: 5px; transition: 0.2s; background: #f9fafb; color: #4b5563; }
+        .theme-btn:hover { border-color: #d1d5db; }
+        .theme-btn.active { border-color: var(--primary); color: var(--primary); background: #fdfbf5;}
+        .theme-colors { display: flex; gap: 5px; }
+        .theme-c { width: 15px; height: 15px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.1); }
+
+        /* Social */
+        .social-item { display: grid; grid-template-columns: auto 1fr 1fr auto; gap: 8px; margin-bottom: 10px; align-items: center; background: #f9fafb; padding: 10px; border-radius: 6px; border: 1px solid #e5e7eb;}
+        .btn { padding: 10px 15px; background: var(--primary); color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: 700; transition: 0.2s; font-size: 14px;}
+        .btn:hover { opacity: 0.9; transform: translateY(-1px); }
+        .btn-del { background: #ef4444; padding: 10px; }
+        .btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); width: 100%; margin-bottom: 20px;}
+        
+        .preview-container { flex: 1; background: var(--panel); border-radius: 12px; border: 1px solid #e5e7eb; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.05);}
+        .preview-header { padding: 15px; background: #f9fafb; border-bottom: 1px solid #e5e7eb; font-weight: 700; display: flex; justify-content: space-between; align-items: center;}
+        iframe { width: 100%; height: 100%; border: none; background: transparent; }
+        
+        .code-container { height: 200px; display: flex; flex-direction: column; background: var(--panel); border-radius: 12px; border: 1px solid #e5e7eb; box-shadow: 0 4px 6px rgba(0,0,0,0.05);}
+        textarea { flex: 1; width: 100%; padding: 15px; border: none; resize: none; font-family: monospace; font-size: 12px; background: #1e1e1e; color: #d4d4d4; border-radius: 0 0 12px 12px; outline: none;}
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>Thiết lập eCard <span>DELULU</span></h2>
+        
+        <h3>1. Chọn Giao Diện Nhanh</h3>
+        <div class="theme-grid">
+            <div class="theme-btn active" onclick="applyTheme('sangtrong', this)">
+                Sang Trọng
+                <div class="theme-colors"><div class="theme-c" style="background:#0d0d0d"></div><div class="theme-c" style="background:#b8953a"></div></div>
+            </div>
+            <div class="theme-btn" onclick="applyTheme('sangtao', this)">
+                Sáng Tạo
+                <div class="theme-colors"><div class="theme-c" style="background:#4f46e5"></div><div class="theme-c" style="background:#10b981"></div></div>
+            </div>
+            <div class="theme-btn" onclick="applyTheme('chuyennghiep', this)">
+                Chuyên Nghiệp
+                <div class="theme-colors"><div class="theme-c" style="background:#1e293b"></div><div class="theme-c" style="background:#3b82f6"></div></div>
+            </div>
+            <div class="theme-btn" onclick="applyTheme('hongden', this)">
+                Hồng Đen
+                <div class="theme-colors"><div class="theme-c" style="background:#111111"></div><div class="theme-c" style="background:#f43f5e"></div></div>
+            </div>
+        </div>
+
+        <div class="color-picker-group">
+            <div class="form-group"><label>Màu Nền (Background)</label><input type="color" id="i-bg" value="#0d0d0d" oninput="generate()"></div>
+            <div class="form-group"><label>Màu Nhấn (Accent)</label><input type="color" id="i-accent" value="#b8953a" oninput="generate()"></div>
+        </div>
+        
+        <hr style="border:0; border-top:1px solid #e5e7eb; margin: 15px 0;">
+        
+        <h3>2. Thông Tin Cá Nhân</h3>
+        <div class="form-group"><label>Tên hiển thị</label><input type="text" id="i-name" value="Nguyễn Lê Bảo Ngọc" oninput="generate()"></div>
+        <div class="form-group"><label>Chức danh</label><input type="text" id="i-title" value="Digital Creator | Founder DELULU" oninput="generate()"></div>
+        <div class="form-group"><label>Link Ảnh Avatar (Vuông)</label><input type="text" id="i-ava" value="https://69a3ed0fa5451cd8b062bd2d.imgix.net/CEO/Ng%E1%BB%8Dc.jpg" oninput="generate()"></div>
+        <div class="form-group"><label>Link Ảnh Banner Mặt Sau</label><input type="text" id="i-banner" value="https://69a3ed0fa5451cd8b062bd2d.imgix.net/CEO/Ng%E1%BB%8Dc.jpg" oninput="generate()"></div>
+        <div class="form-group"><label>Link Ảnh QR Code</label><input type="text" id="i-qr" value="https://69a3ed0fa5451cd8b062bd2d.imgix.net/DELULU/QRCode_DELULU_CEO_Ngocprinny.png" oninput="generate()"></div>
+
+        <hr style="border:0; border-top:1px solid #e5e7eb; margin: 15px 0;">
+        
+        <h3>3. Mạng Xã Hội & Liên Kết</h3>
+        <div id="social-list"></div>
+        <button class="btn btn-outline" onclick="addSocial()">+ Thêm Nút Liên Kết</button>
+    </div>
+
+    <div class="main">
+        <div class="preview-container">
+            <div class="preview-header">
+                <span>Xem trước trực tiếp</span>
+                <span style="font-size: 12px; font-weight: 400; color: #6b7280;"><i class="fa-solid fa-mobile-screen-button"></i> Bấm lật</span>
+            </div>
+            <iframe id="preview-frame"></iframe>
+        </div>
+
+        <div class="code-container">
+            <div class="preview-header">
+                <span>Mã nhúng (Google Sites)</span>
+                <button class="btn" onclick="copyCode()" style="padding: 5px 15px;">Copy Code</button>
+            </div>
+            <textarea id="output-code" readonly></textarea>
+        </div>
+    </div>
+
+    <script>
+        const platformIcons = {
+            "phone": { name: "Hotline", icon: "fa-solid fa-phone" },
+            "facebook": { name: "Facebook", icon: "fa-brands fa-facebook" },
+            "messenger": { name: "Messenger", icon: "fa-brands fa-facebook-messenger" },
+            "tiktok": { name: "TikTok", icon: "fa-brands fa-tiktok" },
+            "youtube": { name: "YouTube", icon: "fa-brands fa-youtube" },
+            "instagram": { name: "Instagram", icon: "fa-brands fa-instagram" },
+            "zalo": { name: "Zalo Chat", icon: "fa-solid fa-comment-dots" },
+            "behance": { name: "Behance", icon: "fa-brands fa-behance" },
+            "patreon": { name: "Patreon", icon: "fa-brands fa-patreon" },
+            "x-twitter": { name: "X (Twitter)", icon: "fa-brands fa-x-twitter" },
+            "linkedin": { name: "LinkedIn", icon: "fa-brands fa-linkedin" },
+            "envelope": { name: "Email", icon: "fa-solid fa-envelope" },
+            "globe": { name: "Website", icon: "fa-solid fa-globe" },
+            "link": { name: "Link Khác", icon: "fa-solid fa-link" }
+        };
+
+        const themes = {
+            "sangtrong": { bg: "#0d0d0d", accent: "#b8953a" },
+            "sangtao": { bg: "#4f46e5", accent: "#10b981" },
+            "chuyennghiep": { bg: "#1e293b", accent: "#3b82f6" },
+            "hongden": { bg: "#111111", accent: "#f43f5e" }
+        };
+
+        let socials = [
+            { id: 1, type: "phone", label: "Hotline", url: "tel:0876199186" },
+            { id: 2, type: "facebook", label: "Facebook", url: "https://facebook.com" },
+            { id: 3, type: "tiktok", label: "TikTok", url: "https://tiktok.com" },
+            { id: 4, type: "youtube", label: "YouTube", url: "https://youtube.com" }
+        ];
+
+        function applyTheme(themeKey, btnElement) {
+            document.querySelectorAll('.theme-btn').forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+            
+            document.getElementById("i-bg").value = themes[themeKey].bg;
+            document.getElementById("i-accent").value = themes[themeKey].accent;
+            generate();
+        }
+
+        function renderSocialList() {
+            const container = document.getElementById("social-list");
+            container.innerHTML = "";
+            socials.forEach((item, index) => {
+                let options = Object.keys(platformIcons).map(key => 
+                    `<option value="${key}" ${item.type === key ? 'selected' : ''}>${platformIcons[key].name}</option>`
+                ).join("");
+                container.innerHTML += `
+                    <div class="social-item">
+                        <select onchange="updateSocial(${index}, 'type', this.value)">${options}</select>
+                        <input type="text" placeholder="Tên" value="${item.label}" oninput="updateSocial(${index}, 'label', this.value)">
+                        <input type="text" placeholder="Link" value="${item.url}" oninput="updateSocial(${index}, 'url', this.value)">
+                        <button class="btn btn-del" onclick="removeSocial(${index})" title="Xóa"><i class="fa-solid fa-trash"></i></button>
+                    </div>`;
+            });
+            generate();
+        }
+
+        function addSocial() { socials.push({ id: Date.now(), type: "link", label: "Link", url: "#" }); renderSocialList(); }
+        function removeSocial(index) { socials.splice(index, 1); renderSocialList(); }
+        function updateSocial(index, key, value) { socials[index][key] = value; generate(); }
+        function copyCode() { const c = document.getElementById("output-code"); c.select(); document.execCommand("copy"); alert("Đã copy!"); }
+
+        function generate() {
+            const name = document.getElementById("i-name").value;
+            const title = document.getElementById("i-title").value;
+            const bg = document.getElementById("i-bg").value;
+            const accent = document.getElementById("i-accent").value;
+            const ava = document.getElementById("i-ava").value;
+            const banner = document.getElementById("i-banner").value;
+            const qr = document.getElementById("i-qr").value;
+
+            const socialHTML = socials.map(s => `
+                    <a href="${s.url}" class="ec-btn" target="_blank" onclick="event.stopPropagation()">
+                        <i class="${platformIcons[s.type].icon}"></i><span>${s.label}</span>
+                    </a>`).join("");
+
+            // Cập nhật thẻ HTML (đã thiết kế lại CSS tối ưu hoàn toàn cho khung hẹp)
+            const template = `<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        /* TỐI ƯU GOOGLE SITES: KÍCH THƯỚC LINH HOẠT VÀ CHỐNG TRÀN */
+        * { box-sizing: border-box; }
+        body { margin: 0; padding: 15px; display: flex; justify-content: center; align-items: center; min-height: 100vh; background: transparent; overflow: hidden; }
+        a { text-decoration: none !important; }
+        
+        /* Thay vì width: 350px cố định, dùng width 100% kết hợp max-width */
+        .ec-card { width: 100%; max-width: 340px; aspect-ratio: 1 / 1.55; perspective: 1500px; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+        .ec-inner { width: 100%; height: 100%; position: relative; transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1); transform-style: preserve-3d; }
+        .ec-card.flip .ec-inner { transform: rotateY(180deg); }
+        .ec-face { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); background: ${bg}; }
+        
+        .ec-face::after { content:''; position:absolute; top:0; left:-150%; width:100%; height:100%; background:linear-gradient(120deg, transparent, rgba(255,255,255,0.2), transparent); transform:skewX(-25deg); animation: shine 6s infinite; pointer-events:none; }
+        @keyframes shine { 0%{left:-150%} 20%{left:150%} 100%{left:150%} }
+        
+        .ec-f { padding: 8% 5%; align-items: center; justify-content: space-evenly; text-align: center; color: #fff; }
+        .ec-ava { width: 35%; aspect-ratio: 1/1; border-radius: 50%; border: 3px solid ${accent}; padding: 4px; }
+        .ec-ava img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+        .ec-name { font-family: 'Cormorant Garamond', serif; font-size: clamp(20px, 6vw, 26px); font-weight: 700; margin-bottom: 5px; color: #fff;}
+        .ec-title { font-size: clamp(9px, 3vw, 11px); color: ${accent}; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700; }
+        .ec-qr { background: #fff; padding: 8px; border-radius: 12px; width: 30%; aspect-ratio: 1/1; }
+        .ec-qr img { width: 100%; height: 100%; object-fit: contain; }
+        
+        .ec-b { transform: rotateY(180deg); color: #0d0d0d; }
+        .ec-banner { width: 100%; height: 40%; border-bottom: 3px solid ${accent}; background: ${bg}; }
+        .ec-banner img { width: 100%; height: 100%; object-fit: cover; opacity: 0.8; }
+        
+        /* Tối ưu Grid: Cho phép nút nhỏ lại nếu màn hẹp */
+        .ec-grid { flex: 1; padding: 15px; background: #fafafa; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; align-content: start; overflow-y: auto; scrollbar-width: none; }
+        .ec-grid::-webkit-scrollbar { display: none; }
+        
+        a.ec-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 10px 4px; background: #ffffff; border-radius: 10px; border: 1px solid rgba(128,128,128,0.2); transition: 0.3s; color: #0d0d0d !important;}
+        a.ec-btn i { font-size: 20px; color: ${accent} !important; transition: 0.3s;}
+        a.ec-btn span { font-size: 9px; font-weight: 700; color: #0d0d0d !important; text-transform: uppercase; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; padding: 0 2px;}
+        a.ec-btn:hover { background: ${accent} !important; border-color: ${accent} !important; transform: translateY(-3px);}
+        a.ec-btn:hover i, a.ec-btn:hover span { color: #fff !important; }
+    </style>
+</head>
+<body>
+    <audio id="flipSound" src="https://actions.google.com/sounds/v1/paper/page_turn.ogg" preload="auto"></audio>
+    <div class="ec-card" onclick="flipCardWithSound(this)">
+        <div class="ec-inner">
+            <div class="ec-face ec-f">
+                <div class="ec-ava"><img src="${ava}" alt="Avatar"></div>
+                <div>
+                    <div class="ec-name">${name}</div>
+                    <div class="ec-title">${title}</div>
+                </div>
+                <div class="ec-qr"><img src="${qr}" alt="QR Code"></div>
+                <div style="font-size:10px; opacity:0.5; letter-spacing:2px; font-weight:700;">✦ CHẠM ĐỂ LẬT ✦</div>
+            </div>
+            <div class="ec-face ec-b">
+                <div class="ec-banner"><img src="${banner}" alt="Banner"></div>
+                <div class="ec-grid">
+${socialHTML}
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        function flipCardWithSound(el) {
+            el.classList.toggle('flip');
+            const sound = document.getElementById('flipSound');
+            if(sound) { sound.currentTime = 0; sound.play().catch(e => console.log(e)); }
+        }
+    <\/script>
+</body>
+</html>`;
+
+            document.getElementById("output-code").value = template;
+            document.getElementById("preview-frame").srcdoc = template;
+        }
+
+        renderSocialList();
+    </script>
+</body>
+</html>
